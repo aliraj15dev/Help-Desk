@@ -6,7 +6,7 @@ import Footer from './components/Footer';
 import Navbar from './components/Navbar';
 import Reviews from './components/reviews/Reviews';
 
-const reviewerPromise = fetch('../public/data.json').then(res=>res.json())
+const reviewerPromise = fetch('./data.json').then(res=>res.json())
 
 function App() {
 
@@ -18,7 +18,7 @@ function App() {
     <Carts/>
     <Buttons/>
 
-    <Suspense fallback="Loading...">
+    <Suspense fallback={<span className="loading loading-spinner loading-xl"></span>}>
       <Reviews reviewerPromise={reviewerPromise}/>
     </Suspense>
 
